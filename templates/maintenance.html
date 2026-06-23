@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Maintenance Management</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background: linear-gradient(135deg,#eef2f7,#dce6f2);
+    min-height:100vh;
+}
+
+.card-custom{
+    border:none;
+    border-radius:20px;
+}
+
+.table{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.table tbody tr:hover{
+    background:#f5f9ff;
+    transition:0.3s;
+}
+
+.badge{
+    font-size:14px;
+    padding:8px 12px;
+}
+
+.search-box{
+    border-radius:15px;
+}
+
+.action-btn{
+    border-radius:10px;
+}
+
+.amount{
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark shadow">
+
+<div class="container-fluid">
+
+<span class="navbar-brand fs-4 fw-bold">
+
+🏢 Sadbhavana Township - C1 Tower
+
+</span>
+
+<div>
+
+<a href="/dashboard" class="btn btn-secondary">
+Dashboard
+</a>
+
+<a href="/logout" class="btn btn-danger">
+Logout
+</a>
+
+</div>
+
+</div>
+
+</nav>
+
+<div class="container mt-4">
+
+<div class="card card-custom shadow-lg">
+
+<div class="card-body">
+
+<h2 class="mb-4">
+
+📋 Maintenance Management
+
+</h2>
+
+<div class="row mb-4">
+
+<div class="col-md-4">
+
+<input
+type="text"
+id="searchInput"
+class="form-control search-box"
+placeholder="🔍 Search Flat Number">
+
+</div>
+
+</div>
+
+<div class="table-responsive">
+
+<table class="table table-bordered align-middle" id="maintenanceTable">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Flat No</th>
+<th>Floor</th>
+<th>Owner Name</th>
+<th>Phone</th>
+<th>Status</th>
+<th>Past Due</th>
+<th>Current Due</th>
+<th>Total Due</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for flat in flats %}
+
+<tr>
+
+<td>
+<strong>{{ flat.flat_no }}</strong>
+</td>
+
+<td>
+{{ flat.floor_no }}
+</td>
+
+<td>
+
+{% if flat.owner_name %}
+{{ flat.owner_name }}
+{% else %} <span class="text-danger">
+Not Assigned </span>
+{% endif %}
+
+</td>
+
+<td>
+
+{% if flat.phone %}
+{{ flat.phone }}
+{% else %}
+----------
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if flat.status == "Paid" %}
+
+<span class="badge bg-success">
+✅ Paid
+</span>
+
+{% else %}
+
+<span class="badge bg-danger">
+❌ Pending
+</span>
+
+{% endif %}
+
+</td>
+
+<td class="amount text-warning">
+
+₹{{ flat.past_due }}
+
+</td>
+
+<td class="amount text-primary">
+
+₹{{ flat.current_due }}
+
+</td>
+
+<td class="amount text-success">
+
+₹{{ flat.total_due }}
+
+</td>
+
+<td>
+
+<a href="/edit_flat/{{ flat.flat_no }}"
+class="btn btn-primary btn-sm action-btn">
+
+✏ Edit
+
+</a>
+
+{% if flat.status == "Pending" %}
+
+<a href="/mark_paid/{{ flat.flat_no }}"
+class="btn btn-success btn-sm action-btn">
+
+✔ Mark Paid
+
+</a>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("searchInput").addEventListener("keyup", function() {
+
+let value = this.value.toLowerCase();
+
+let rows = document.querySelectorAll("#maintenanceTable tbody tr");
+
+rows.forEach(row => {
+
+let flat = row.cells[0].innerText.toLowerCase();
+
+if(flat.includes(value))
+{
+row.style.display = "";
+}
+else
+{
+row.style.display = "none";
+}
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>

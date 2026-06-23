@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>C1 Tower Portal</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#f8fafc;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+.navbar{
+
+background:rgba(0,0,0,0.45);
+
+backdrop-filter:blur(12px);
+
+padding:15px 0;
+}
+
+.navbar-brand{
+
+font-size:28px;
+font-weight:700;
+}
+
+.nav-link{
+
+color:white !important;
+
+font-weight:500;
+
+margin-left:20px;
+}
+
+.nav-link:hover{
+
+color:#22c55e !important;
+}
+
+/* HERO */
+
+.hero{
+
+height:100vh;
+
+background:
+linear-gradient(
+rgba(0,0,0,0.82),
+rgba(0,0,0,0.82)
+),
+url('/static/apartment1.jpg');
+
+background-size:cover;
+
+background-position:center;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+text-align:center;
+
+color:white;
+}
+
+.hero-card{
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,0.15);
+
+border-radius:30px;
+
+padding:60px;
+
+max-width:900px;
+
+box-shadow:
+0 15px 50px rgba(0,0,0,0.5);
+}
+
+.hero h1{
+
+font-size:5rem;
+
+font-weight:800;
+}
+
+.hero h2{
+
+color:#22c55e;
+
+font-weight:600;
+
+margin-top:10px;
+}
+
+.hero p{
+
+font-size:1.2rem;
+
+margin-top:20px;
+
+color:#d1d5db;
+}
+
+.hero-btn{
+
+padding:14px 32px;
+
+font-size:18px;
+
+border-radius:15px;
+}
+
+/* STATS */
+
+.stats-card{
+
+background:white;
+
+padding:35px;
+
+border-radius:20px;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,0.08);
+
+transition:0.3s;
+}
+
+.stats-card:hover{
+
+transform:translateY(-8px);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+
+<div class="container">
+
+<a class="navbar-brand" href="#">
+
+🏢 C1 Tower
+
+</a>
+
+<button
+class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#navbarNav">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+
+<a class="nav-link" href="#home">
+
+Home
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#about">
+
+About
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#features">
+
+Features
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a class="nav-link" href="#contact">
+
+Contact
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<section class="hero" id="home">
+
+<div class="hero-card">
+
+<h1>
+
+C1 Tower
+
+</h1>
+
+<h2>
+
+Resident & Maintenance Portal
+
+</h2>
+
+<p>
+
+Modern Living. Smarter Management.
+
+A complete apartment management solution for residents and administrators.
+
+</p>
+
+<div class="mt-5">
+
+<a href="/resident_login"
+class="btn btn-success hero-btn me-3">
+
+👨 Resident Login
+
+</a>
+
+<a href="/login"
+class="btn btn-outline-light hero-btn">
+
+🔐 Admin Login
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+<!-- FLOATING STATS -->
+
+<section style="margin-top:-80px; position:relative; z-index:100;">
+
+<div class="container">
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="stats-card text-center">
+
+<h1 class="text-success fw-bold">
+9
+</h1>
+
+<h5>Floors</h5>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stats-card text-center">
+
+<h1 class="text-primary fw-bold">
+108
+</h1>
+
+<h5>Total Flats</h5>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stats-card text-center">
+
+<h1 class="text-warning fw-bold">
+24/7
+</h1>
+
+<h5>Resident Access</h5>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stats-card text-center">
+
+<h1 class="text-danger fw-bold">
+100%
+</h1>
+
+<h5>Digital Records</h5>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="py-5" id="about">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<img
+src="/static/apartment.jpg"
+class="img-fluid rounded-4 shadow-lg">
+
+</div>
+
+<div class="col-lg-6">
+
+<h2 class="fw-bold mb-4">
+
+About C1 Tower
+
+</h2>
+
+<p class="lead">
+
+Sadbhavana Township C1 Tower is a modern residential community consisting of 9 floors and 108 flats.
+
+</p>
+
+<p>
+
+This Apartment Management Portal enables residents and administrators to manage maintenance payments, expenses, notices, reports and resident information efficiently.
+
+</p>
+
+<p>
+
+Designed to simplify apartment operations through a modern digital experience.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="py-5 bg-light" id="features">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<h2 class="fw-bold">
+
+Everything You Need In One Portal
+
+</h2>
+
+<p class="text-muted">
+
+Smart management for residents and administrators.
+
+</p>
+
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="card border-0 shadow-lg h-100">
+
+<div class="card-body text-center p-4">
+
+<h1>🏢</h1>
+
+<h4>Maintenance Tracking</h4>
+
+<p>
+
+Track monthly dues, collections and payment status.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card border-0 shadow-lg h-100">
+
+<div class="card-body text-center p-4">
+
+<h1>👨‍👩‍👧</h1>
+
+<h4>Resident Management</h4>
+
+<p>
+
+Manage all resident records and flat information.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card border-0 shadow-lg h-100">
+
+<div class="card-body text-center p-4">
+
+<h1>📢</h1>
+
+<h4>Notice Board</h4>
+
+<p>
+
+Share announcements and updates instantly.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card border-0 shadow-lg h-100">
+
+<div class="card-body text-center p-4">
+
+<h1>💰</h1>
+
+<h4>Payment Records</h4>
+
+<p>
+
+View maintenance payment history anytime.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card border-0 shadow-lg h-100">
+
+<div class="card-body text-center p-4">
+
+<h1>💸</h1>
+
+<h4>Expense Tracking</h4>
+
+<p>
+
+Monitor society expenses with transparency.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card border-0 shadow-lg h-100">
+
+<div class="card-body text-center p-4">
+
+<h1>📄</h1>
+
+<h4>PDF Reports</h4>
+
+<p>
+
+Generate downloadable collection and expense reports.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- CTA SECTION -->
+
+<section
+class="py-5 text-center text-white"
+style="
+background:
+linear-gradient(
+135deg,
+#0f172a,
+#1e293b
+);
+">
+
+<div class="container">
+
+<h2 class="fw-bold">
+
+Ready to Experience Smart Apartment Management?
+
+</h2>
+
+<p class="lead mt-3">
+
+Access maintenance details, notices, expenses and reports from anywhere.
+
+</p>
+
+<div class="mt-4">
+
+<a href="/resident_login"
+class="btn btn-success btn-lg me-3">
+
+👨 Resident Login
+
+</a>
+
+<a href="/login"
+class="btn btn-outline-light btn-lg">
+
+🔐 Admin Login
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="py-5 bg-white" id="contact">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-lg-6">
+
+<h2 class="fw-bold">
+
+Contact Information
+
+</h2>
+
+<p class="mt-4">
+
+🏢 Sadbhavana Township
+
+</p>
+
+<p>
+
+🏠 C1 Tower
+
+</p>
+
+<p>
+
+📍 Residential Community Management Portal
+
+</p>
+
+<p>
+
+📧 [support@c1tower.com](mailto:support@c1tower.com)
+
+</p>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="card border-0 shadow-lg">
+
+<div class="card-body p-4">
+
+<h4>
+
+Portal Highlights
+
+</h4>
+
+<hr>
+
+<p>
+
+✔ Maintenance Management
+
+</p>
+
+<p>
+
+✔ Resident Portal
+
+</p>
+
+<p>
+
+✔ Expense Tracking
+
+</p>
+
+<p>
+
+✔ Notice Board
+
+</p>
+
+<p>
+
+✔ PDF Reports
+
+</p>
+
+<p>
+
+✔ Digital Records
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer
+style="
+background:#020617;
+color:white;
+padding:50px 0;
+">
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-md-4">
+
+<h4>
+
+🏢 C1 Tower
+
+</h4>
+
+<p class="mt-3">
+
+Resident & Maintenance Management Portal
+
+</p>
+
+</div>
+
+<div class="col-md-4">
+
+<h5>
+
+Quick Links
+
+</h5>
+
+<ul class="list-unstyled mt-3">
+
+<li>
+
+<a href="#home"
+class="text-white text-decoration-none">
+
+Home
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#about"
+class="text-white text-decoration-none">
+
+About
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#features"
+class="text-white text-decoration-none">
+
+Features
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#contact"
+class="text-white text-decoration-none">
+
+Contact
+
+</a>
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="col-md-4">
+
+<h5>
+
+Portal Access
+
+</h5>
+
+<div class="mt-3">
+
+<a href="/resident_login"
+class="btn btn-success btn-sm me-2">
+
+Resident
+
+</a>
+
+<a href="/login"
+class="btn btn-outline-light btn-sm">
+
+Admin
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<hr class="mt-4">
+
+<div class="text-center">
+
+<p>
+
+© 2026 Sadbhavana Township - C1 Tower
+
+</p>
+
+<p>
+
+Designed for Modern Apartment Management
+
+</p>
+
+</div>
+
+</div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

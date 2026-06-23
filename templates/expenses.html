@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+```
+<title>Expense Tracker</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+```
+
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark">
+
+```
+<div class="container-fluid">
+
+    <span class="navbar-brand">
+        🏢 Sadbhavana Township - C1 Tower
+    </span>
+
+    <div>
+
+        <a href="/dashboard" class="btn btn-secondary">
+            Dashboard
+        </a>
+
+        <a href="/logout" class="btn btn-danger">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+```
+
+</nav>
+
+<div class="container mt-4">
+
+```
+<h2>💸 Expense Tracker</h2>
+
+<div class="card shadow mb-4">
+
+    <div class="card-header bg-primary text-white">
+
+        <h5>Add New Expense</h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <div class="row">
+
+                <div class="col-md-4 mb-3">
+
+                    <label>Expense Name</label>
+
+                    <input
+                        type="text"
+                        name="expense_name"
+                        class="form-control"
+                        placeholder="Security Salary"
+                        required>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <label>Amount</label>
+
+                    <input
+                        type="number"
+                        name="amount"
+                        class="form-control"
+                        placeholder="1000"
+                        required>
+
+                </div>
+
+                <div class="col-md-5 mb-3">
+
+                    <label>Remarks</label>
+
+                    <input
+                        type="text"
+                        name="remarks"
+                        class="form-control"
+                        placeholder="Optional Remarks">
+
+                </div>
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-success">
+
+                Add Expense
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-header bg-dark text-white">
+
+        <h5>Expense History</h5>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Expense Name</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Remarks</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for expense in expenses %}
+
+                <tr>
+
+                    <td>{{ expense.id }}</td>
+
+                    <td>{{ expense.expense_name }}</td>
+
+                    <td>
+                        ₹{{ expense.amount }}
+                    </td>
+
+                    <td>
+                        {{ expense.expense_date }}
+                    </td>
+
+                    <td>
+                        {{ expense.remarks }}
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+```
+
+</div>
+
+</body>
+
+</html>
